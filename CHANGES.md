@@ -1,5 +1,10 @@
 # Changes
 
+## Version 1.1 (22 December 2026)
+
+- **Text.** Layout only: plain page style as in the author's other texts, with no running heads, no footer line and no colour; the table of main results is now at the end of the introduction. No statement, proof, number or reference changed. Section 14 gains a short paragraph on these changes.
+- **Programs.** Unchanged.
+
 ## Version 1.0 (22 December 2026)
 
 First public version of "The Limits of Nash Equilibrium: Stable Prediction, Sharp Thresholds, and Public Signals". Not yet peer reviewed.

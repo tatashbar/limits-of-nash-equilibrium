@@ -2,7 +2,7 @@
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
-Tohid Atashbar. Version 1.0, 22 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version 1.1, 22 December 2026. Not yet peer reviewed.
 DOI (all versions): [10.5281/zenodo.25531531](https://doi.org/10.5281/zenodo.25531531). Version 1.0: [10.5281/zenodo.25531532](https://doi.org/10.5281/zenodo.25531532).
 
 ## What this is
@@ -37,7 +37,7 @@ From the repository root, with Python 3.10 or later and SymPy 1.14.0 (`requireme
 
 On Windows use `python -X utf8 -B run_all.py`. Keep assertions enabled (never `-O`). The run takes about two minutes. It runs seventeen programs in turn; the last one, `code/lab/check_lab.py`, rebuilds the four finite game tables in temporary storage and compares them with the stored tables in `code/lab/tables/`. The last line of a complete run is `All checks passed.` The expected output is in `test-results.txt`; the order of entries within the printed histograms can vary.
 
-One change was made to the programs for version 1.0: `code/lab/exact_lab.py` now writes `summary.json` with Unix line endings (`newline='\n'`), so that the byte comparison in `code/lab/check_lab.py` also passes on Windows. No other program changed.
+One change was made to the programs for version 1.0 (none since): `code/lab/exact_lab.py` now writes `summary.json` with Unix line endings (`newline='\n'`), so that the byte comparison in `code/lab/check_lab.py` also passes on Windows. No other program changed.
 
 | Program | Task |
 |---|---|
@@ -59,13 +59,13 @@ One change was made to the programs for version 1.0: `code/lab/exact_lab.py` now
 | code/check_unanimity.py | Tests rational instances of binary unanimity for populations through 40. |
 | code/lab/check_lab.py | Rebuilds the finite game tables, checks equilibrium cells and values, and the finite slope test (Appendix B.1). |
 
-The programs also have optional command-line modes (for example `python3 -B code/thresholds.py --players 10` or `python3 -B code/binary_frontier.py --L 1 --eps 1/5 --tau 13/25`); these were not rerun for version 1.0. Run alone without `--out`, `code/lab/exact_lab.py` writes into its own `tables` folder and overwrites the stored tables; `run_all.py` does not do this.
+The programs also have optional command-line modes (for example `python3 -B code/thresholds.py --players 10` or `python3 -B code/binary_frontier.py --L 1 --eps 1/5 --tau 13/25`); these were not rerun for versions 1.0 and 1.1. Run alone without `--out`, `code/lab/exact_lab.py` writes into its own `tables` folder and overwrites the stored tables; `run_all.py` does not do this.
 
 ## What has no program behind it
 
 The programs test finite parts, constants, identities, certificates and examples. Four proofs use finite arithmetic certificates: Theorems 8.2 and 8.7, Corollary 8.8 and Proposition 8.12. The following rest on the written proofs alone: Theorems 2.2, 2.5 and 2.6, Corollary 2.7, Propositions 3.2 and 3.3, Theorem 7.1 (apart from the finite grid example), Propositions 7.2 and 7.3, Theorem 8.9, Propositions 8.3, 8.4 and 8.10, Theorems 9.1 to 9.4, Corollary 9.5, Proposition 10.1, Theorem 10.2, Theorem 11.2 (only Lemma 11.1 and one example are tested), Proposition 11.4, Theorem 12.8, and the undecidability parts of Theorems 13.3, 13.5, 13.6 and 13.8 (only their finite algebra is tested). No program can establish the continuous or undecidability statements themselves.
 
-To rebuild the PDF: `pdflatex` three times on `paper/limits_of_nash_equilibrium.tex` (standard packages, including TikZ, titlesec and fancyhdr).
+To rebuild the PDF: `pdflatex` three times on `paper/limits_of_nash_equilibrium.tex` (standard packages, including TikZ).
 
 ## How this work was carried out
 
@@ -81,6 +81,6 @@ Text, tables and saved outputs: CC BY 4.0. Programs: MIT. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *The Limits of Nash Equilibrium. Stable Prediction, Sharp Thresholds, and Public Signals.* Version 1.0, 22 December 2026. https://doi.org/10.5281/zenodo.25531531 (all versions); https://github.com/tatashbar/limits-of-nash-equilibrium. See `CITATION.cff`.
+Atashbar, T. (2026). *The Limits of Nash Equilibrium. Stable Prediction, Sharp Thresholds, and Public Signals.* Version 1.1, 22 December 2026. https://doi.org/10.5281/zenodo.25531531 (all versions); https://github.com/tatashbar/limits-of-nash-equilibrium. See `CITATION.cff`.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.

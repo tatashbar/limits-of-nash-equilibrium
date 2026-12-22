@@ -5,9 +5,9 @@ authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "1.0"
-date-released: "2026-12-22"
+version: "1.1"
 doi: "10.5281/zenodo.25531531"
+date-released: "2026-12-22"
 license: CC-BY-4.0
 repository-code: "https://github.com/tatashbar/limits-of-nash-equilibrium"
 abstract: "A prediction can be an equilibrium at each payoff table and still change abruptly when payoffs move. We ask which combinations of regret, welfare loss and stability are achievable by a single forecasting rule. On the full $2\\times k$ payoff cube, $k\\ge2$, a continuous independent forecast exists exactly when the regret budget exceeds $1/8$. The lower bound uses a path announced by Neyman (2026a) and treated in Atashbar (2026a). With two actions per player and any even number $n$ of players we find the sharp regret threshold; at every strictly larger budget the smallest worst welfare loss is $1-2^{1-n}$ (computer-assisted for small populations). We also determine the simultaneous regret and welfare optima at every finite Lipschitz bound for the binary bimatrix cube (computer-assisted). A public draw permits arbitrarily small losses. On the $2\\times2$ cube the regret threshold for two signals is asymptotic to $(1-2\\tau)^3/54$ as the welfare budget $\\tau$ increases to $1/2$. Close to $\\tau=1/2$ the transition is exact and algebraic, on a one-sided neighborhood whose width the proof does not determine. For arbitrary lists the general-sum signal requirement at high accuracy has the order of the number of pure outcomes, for fixed active player count at least two. There is a limit to general formulas. When a family of games is part of the input, even deciding whether three or four signals are needed can be undecidable. We give reductions for welfare loss, regret and public randomness, including fixed-format convex polytopes. We distinguish this problem from the open full-cube classification by action counts. The results have not yet been peer reviewed."

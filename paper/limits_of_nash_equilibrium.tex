@@ -1,62 +1,37 @@
 
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.03in,top=.94in,bottom=.97in,headheight=15pt,headsep=19pt,footskip=29pt]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[expansion=false]{microtype}
-\usepackage{xcolor,booktabs,tabularx,array,fancyhdr,titlesec,tikz}
-\usepackage[hyphens]{url}
-\usepackage{hyperref}
-\definecolor{ink}{HTML}{153450}
-\definecolor{sea}{HTML}{006D70}
-\definecolor{brick}{HTML}{A3482D}
-\definecolor{fog}{HTML}{EDF5F4}
-\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
-pdftitle={The Limits of Nash Equilibrium: Stable Prediction, Sharp Thresholds, and Public Signals},
-pdfauthor={Tohid Atashbar}}
-\urlstyle{same}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{ink} THE LIMITS OF NASH EQUILIBRIUM}
-\fancyhead[R]{\footnotesize\sffamily\color{sea} GAME THEORY}
-\fancyfoot[L]{\footnotesize\sffamily\color{ink} Version 1.0 \enspace / \enspace 22 December 2026}
-\fancyfoot[R]{\footnotesize\sffamily\bfseries\thepage}
-\renewcommand{\headrulewidth}{.35pt}
-\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{.65em}{}
-\titleformat{\subsection}{\sffamily\large\bfseries\color{sea}}{\thesubsection}{.65em}{}
-\titlespacing*{\section}{0pt}{2.1ex plus 1ex}{1.1ex}
-\titlespacing*{\subsection}{0pt}{1.6ex plus .6ex}{.6ex}
-\setlength{\parindent}{1.08em}
-\setlength{\parskip}{1.6pt}
-\setlength{\emergencystretch}{2em}
-\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
-\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
-\raggedbottom
-\allowdisplaybreaks[2]
-\widowpenalty=7000 \clubpenalty=7000
-\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{ink}}{.}{.5em}{}
-\theoremstyle{main}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx}
+\usepackage{tabularx,array,tikz}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Limits of Nash Equilibrium: Stable Prediction, Sharp Thresholds, and Public Signals},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-}\makeatother
+\urlstyle{tt}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\renewcommand{\labelitemi}{$\bullet$}
+\makeatletter   % title footnote marks: *, dagger, double dagger
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\allowdisplaybreaks[2]
 \DeclareMathOperator{\TV}{TV}
 \DeclareMathOperator{\NE}{NE}
 \DeclareMathOperator{\CE}{CE}
 \newcommand{\R}{\mathbb R}
 \renewcommand{\S}{\ensuremath{\mathsection}}
-\newcommand{\status}[1]{{\sffamily\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\status}[1]{\textbf{#1}}
 \newcommand{\entry}[2]{\par\noindent\textbf{#1.} #2\par}
-\makeatletter   % title footnote marks: *, dagger, double dagger
-\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
-\makeatother
 \title{\vspace{-3em}The Limits of Nash Equilibrium\\[0.6ex] \large Stable Prediction, Sharp Thresholds, and Public Signals}
 \author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the
 author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version 1.0, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/limits-of-nash-equilibrium}.}}
+\date{Version 1.1, 22 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/limits-of-nash-equilibrium}.}}
 \begin{document}
 \maketitle
-\thispagestyle{fancy}
 
 \begin{abstract}
 \noindent A prediction can be an equilibrium at each payoff table
@@ -90,28 +65,7 @@ yet been peer reviewed.
 equilibrium selection, continuous selection, approximate equilibrium, welfare loss,
 public randomization, correlated equilibrium, signal counts, undecidability.
 
-\medskip
-\noindent\colorbox{fog}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
-\vspace{4pt}\small
-\begin{tabularx}{\linewidth}{@{\hspace{5pt}}p{.31\linewidth}X@{\hspace{5pt}}}
-\textbf{Question} & \textbf{Main results}\\[3pt]
-What is the cutoff? & Theorems~\ref{thm:binaryjoint}, \ref{thm:evenwelfare},
-\ref{thm:tworowregret} and \ref{thm:highregime} cover binary players
-and two-player formats.\\[4pt]
-How are limits tested? & Sections~\ref{sec:hierarchy}--\ref{sec:rigidity}
-give the finite tests, limiting region and branch criterion.\\[4pt]
-How many signals? & Theorems~\ref{thm:binarysignals}, \ref{thm:twothree}
-and \ref{thm:unequal} treat high and intermediate accuracy;
-Theorem~\ref{thm:exacttransition} gives the exact transition near
-loss $1/2$, on an interval of unspecified width.\\[4pt]
-What is undecidable? & Section~\ref{sec:hard} gives the reductions,
-including a single full-dimensional convex domain as input.
-\end{tabularx}\vspace{4pt}}}
-\par\medskip
-\noindent{\small\textbf{Scope.} Payoffs are normalized to $[0,1]$.
-Regret is conditional on public disclosure. Welfare is evaluated before
-the draw and compared to the best Nash equilibrium. Continuity concerns
-the outcome law in the public problem.}\par
+
 
 \section{The prediction problem}\label{sec:model}
 
@@ -158,6 +112,31 @@ respect incentives even after agents see the draw, so ordinary product
 rank can understate its implementation cost. Finally a characterization
 of the admissible set of laws need not prescribe a unique selector of
 that set.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Question & Main results\\
+\midrule
+What is the cutoff? & Theorems~\ref{thm:binaryjoint}, \ref{thm:evenwelfare},
+\ref{thm:tworowregret} and \ref{thm:highregime} cover binary players
+and two-player formats.\\[2pt]
+How are limits tested? & Sections~\ref{sec:hierarchy}--\ref{sec:rigidity}
+give the finite tests, limiting region and branch criterion.\\[2pt]
+How many signals? & Theorems~\ref{thm:binarysignals}, \ref{thm:twothree}
+and \ref{thm:unequal} treat high and intermediate accuracy;
+Theorem~\ref{thm:exacttransition} gives the exact transition near
+loss $1/2$, on an interval of unspecified width.\\[2pt]
+What is undecidable? & Section~\ref{sec:hard} gives the reductions,
+including a single full-dimensional convex domain as input.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Scope.} Payoffs are normalized to $[0,1]$.
+Regret is conditional on public disclosure. Welfare is evaluated before
+the draw and compared to the best Nash equilibrium. Continuity concerns
+the outcome law in the public problem.
 
 \subsection{Rules and losses}
 Fix $n\ge2$, finite nonempty action lists $A_i$, $A=\prod_i A_i$,
@@ -1426,7 +1405,7 @@ Fix $\varepsilon,L\ge0$ and a resource cap $K\in[0,\sqrt2-1]$. Set
 Over equivariant $L$-Lipschitz $\mathrm{CE}_\varepsilon$ laws with $\kappa\le K$,
 the minimum worst loss is
 \[
- \boxed{\ \max_{0\le z\le h}\big[(\beta-z)o_z+2z(1-x_z)\big]\ } ,
+ {\ \max_{0\le z\le h}\big[(\beta-z)o_z+2z(1-x_z)\big]\ } ,
 \]
 where $x_z=\min(r,m+Lz)$, $y_z=\min(1-x_z,g(x_z))$ and $o_z=1-x_z-y_z$.
 The same value holds for public lotteries over $\mathrm{NE}_\varepsilon$.
@@ -1514,19 +1493,19 @@ until saturation, and the maximum is $E(0)=\beta(1-2m)$.
  \draw[black!13] (0,\y)--(.42,\y);
  \node[left] at (0,\y) {$\y$};
 }
-\draw[ink] (0,1.58)--(0,0)--(.42,0);
-\foreach \x in {0,.2,.3,.4}{\draw[ink](\x,0)--(\x,-.03)node[below]{$\x$};}
-\draw[brick,densely dashed] (.083333,0)--(.083333,1.58);
-\node[below,brick] at (.083333,-.015) {$1/12$};
-\draw[sea,line width=1.1pt,domain=0:1,samples=65,variable=\p]
+\draw (0,1.58)--(0,0)--(.42,0);
+\foreach \x in {0,.2,.3,.4}{\draw(\x,0)--(\x,-.03)node[below]{$\x$};}
+\draw[gray,densely dashed] (.083333,0)--(.083333,1.58);
+\node[below,gray] at (.083333,-.015) {$1/12$};
+\draw[line width=1.1pt,domain=0:1,samples=65,variable=\p]
  plot ({(1-\p*\p)/12},{2*(1-((3-\p)/4)^2)});
-\draw[sea,line width=1.1pt,domain=.083333:.4142136,samples=160,variable=\p]
+\draw[line width=1.1pt,domain=.083333:.4142136,samples=160,variable=\p]
  plot (\p,{max(1-(1+\p)^2/2,(1-(1+\p)^2/4)^2/14)});
-\draw[sea,fill=white,line width=1pt] (.083333,.875) circle(2pt);
-\fill[sea] (.083333,.4131944) circle(2pt);
-\node[right,ink] at (.087,.89) {$7/8$ \ (left limit)};
-\node[above right,ink] at (.086,.41) {$119/288$};
-\node[above,ink] at (.24,1.45) {Worst loss divided by $\beta$};
+\draw[fill=white,line width=1pt] (.083333,.875) circle(2pt);
+\fill (.083333,.4131944) circle(2pt);
+\node[right] at (.087,.89) {$7/8$ \ (left limit)};
+\node[above right] at (.086,.41) {$119/288$};
+\node[above] at (.24,1.45) {Worst loss divided by $\beta$};
 \node[below] at (.235,-.26) {Permitted distance $K$ from independence};
 \end{tikzpicture}
 \caption{Public lotteries on exact equilibria, $h=\beta$ and $L\beta=7$.
@@ -3245,7 +3224,7 @@ required.
 \begin{theorem}[General frontier and signal count]\label{thm:hierarchy}
 At all nonnegative budgets, including equality cases,
 \[
- \boxed{\quad \Phi_D^\omega(\varepsilon,\eta)=\sup_j v_j^\omega,
+ {\quad \Phi_D^\omega(\varepsilon,\eta)=\sup_j v_j^\omega,
  \qquad K_D^\omega(\varepsilon,\tau,\eta)=\sup_j k_j^\omega .\quad}
 \]
 Both finite values are attained. For a fixed modulus the integer
@@ -3260,7 +3239,7 @@ of positive integers and set
 \]
 Then
 \[
- \boxed{\quad
+ {\quad
  \Phi_D^c(\varepsilon,\eta)=\inf_\ell\sup_j v_j^{\omega_\ell},
  \qquad K_D^c(\varepsilon,\tau,\eta)=\min_\ell\sup_j k_j^{\omega_\ell} .
  \quad}
@@ -3431,7 +3410,7 @@ For arbitrary compact invariant $D$ of any fixed finite format,
 \]
 Taking running minima gives decreasing upper bounds. In particular
 \[
- \boxed{\quad
+ {\quad
  \lim_{\delta\downarrow0}\Phi_D^c(\varepsilon+\delta,\eta)
  =\min\{\tau\in[0,1]:\lim_j D_j(\varepsilon,\tau)=0\} .
  \quad}
@@ -3458,7 +3437,7 @@ $1$-Lipschitz in the budget pair in the maximum metric, giving
 uniform convergence by a finite net. Finally $d_\eta=0$ precisely
 when for every positive slack there is a rule satisfying both
 relaxed caps with the original symmetry budget. Monotonicity in
-regret and approximation of an infimum give the boxed formula.
+regret and approximation of an infimum give the displayed formula.
 \end{proof}
 
 Thus the zero set of a continuous function obtained from finite
@@ -6206,6 +6185,9 @@ Proposition~\ref{prop:diams}, Theorem~\ref{thm:blocks}, and the undecidability p
 Theorems~\ref{thm:welfarehard}, \ref{thm:regrethard}, \ref{thm:signalhard} and~\ref{thm:convexhard}
 (only their finite algebra is tested). These rest on the written proofs alone. No proof has been formally
 verified. The limits of the results and the open questions are those listed in Appendix~\ref{app:audit}.
+
+\textbf{Changes from version 1.0:} Version~1.1 changes the layout only (plain page style, no running
+heads, no colour). No statement, proof, number or reference changed.
 
 \clearpage
 \section*{References}
