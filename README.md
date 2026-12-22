@@ -3,7 +3,7 @@
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
 Tohid Atashbar. Version 1.1, 22 December 2026. Not yet peer reviewed.
-DOI (all versions): [10.5281/zenodo.25531531](https://doi.org/10.5281/zenodo.25531531). Version 1.0: [10.5281/zenodo.25531532](https://doi.org/10.5281/zenodo.25531532).
+DOI (all versions): [10.5281/zenodo.25531531](https://doi.org/10.5281/zenodo.25531531). Version 1.0: [10.5281/zenodo.25531532](https://doi.org/10.5281/zenodo.25531532). Version 1.1: [10.5281/zenodo.25532024](https://doi.org/10.5281/zenodo.25532024).
 
 ## What this is
 
