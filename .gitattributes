@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.gz binary
+# keep the programs, tables and saved outputs byte for byte (SHA256SUMS)
+code/** -text
+run_all.py -text
+test-results.txt -text
+requirements.txt -text
